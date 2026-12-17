@@ -10,7 +10,6 @@
     <PackageVersion Include="Microsoft.Agents.AI" Version="1.*-*" />
     <PackageVersion Include="Microsoft.Extensions.AI" Version="*" />
     <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="*-*" />
-    <PackageVersion Include="Azure.AI.OpenAI" Version="2.*" />
     <PackageVersion Include="Azure.Search.Documents" Version="11.*" />
     <PackageVersion Include="Azure.Identity" Version="1.*" />
   </ItemGroup>
