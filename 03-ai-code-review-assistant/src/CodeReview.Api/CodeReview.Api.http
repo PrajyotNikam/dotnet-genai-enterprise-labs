@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5070
+
+### Static analysis only (no LLM, instant)
+POST {{baseUrl}}/api/analyze
+Content-Type: application/json
+
+{
+  "fileName": "LegacyOrderService.cs",
+  "code": "public class A { public int Count; public async void Run() { var x = GetAsync().Result; } System.Threading.Tasks.Task<int> GetAsync() => System.Threading.Tasks.Task.FromResult(1); }"
+}
+
+### Upload a C# file for a full AI review
+POST {{baseUrl}}/api/review/upload?context=Legacy%20service%20being%20modernised
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="LegacyOrderService.cs"
+Content-Type: text/plain
+
+< ../../samples/LegacyOrderService.cs
+--boundary--
+
+### Review a git diff
+POST {{baseUrl}}/api/review/upload
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="sample.diff"
+Content-Type: text/plain
+
+< ../../samples/sample.diff
+--boundary--
+
+### Generate xUnit tests
+POST {{baseUrl}}/api/tests/generate
+Content-Type: application/json
+
+{
+  "code": "public static class Pricing { public static decimal ApplyDiscount(decimal price, int percent) { if (price < 0) throw new ArgumentOutOfRangeException(nameof(price)); if (percent is < 0 or > 100) throw new ArgumentOutOfRangeException(nameof(percent)); return Math.Round(price * (100 - percent) / 100m, 2); } }"
+}
+
+### Explain code for a junior developer
+POST {{baseUrl}}/api/explain
+Content-Type: application/json
+
+{
+  "audience": "junior developer",
+  "code": "public sealed class RetryPolicy { public async Task<T> ExecuteAsync<T>(Func<Task<T>> action, int attempts = 3) { for (var i = 1; ; i++) { try { return await action(); } catch when (i < attempts) { await Task.Delay(TimeSpan.FromMilliseconds(100 * Math.Pow(2, i))); } } } }"
+}
+
+### Review a GitHub pull request (needs GitHub:Token for private repos / commenting)
+POST {{baseUrl}}/api/review/pull-request
+Content-Type: application/json
+
+{
+  "owner": "dotnet",
+  "repo": "runtime",
+  "number": 100000,
+  "postComment": false
+}
+
+### Token usage since startup
+GET {{baseUrl}}/api/usage

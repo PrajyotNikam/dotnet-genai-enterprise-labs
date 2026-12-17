@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Authors>Prajyot Nikam</Authors>
+    <Copyright>Copyright (c) 2026 Prajyot Nikam</Copyright>
+    <!--
+      SKEXP*/OPENAI*/MEAI*/MAAI*: opt in to evaluation-stage Semantic Kernel, OpenAI SDK,
+      Microsoft.Extensions.AI and Microsoft Agent Framework APIs.
+      NU160x: package versions float within a major version (see Directory.Packages.props).
+    -->
+    <NoWarn>$(NoWarn);SKEXP0001;SKEXP0010;SKEXP0020;SKEXP0050;SKEXP0070;SKEXP0110;OPENAI001;OPENAI002;MEAI001;MAAI001;NU1603;NU1604;NU1608</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

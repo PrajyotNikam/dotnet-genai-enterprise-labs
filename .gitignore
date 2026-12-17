@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+*.trx
+App_Data/
+appsettings.Development.local.json
+*.local.json
+
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Runtime output
+reports/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pfx

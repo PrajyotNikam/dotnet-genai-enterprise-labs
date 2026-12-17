@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contoso Electronics · Support chat</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="customer">
+  <header>
+    <strong>Contoso Electronics</strong> · Support
+    <a class="switch" href="agent.html" target="_blank">Open agent dashboard ↗</a>
+  </header>
+
+  <main class="chat-card">
+    <form id="start" class="start">
+      <h1>Chat with us</h1>
+      <p class="muted">Our virtual assistant answers instantly and brings in a person when needed.</p>
+      <input id="name" placeholder="Your name" required maxlength="200" />
+      <input id="email" type="email" placeholder="Email" required maxlength="320" />
+      <button type="submit">Start chat</button>
+    </form>
+
+    <section id="chat" hidden>
+      <div id="status" class="chat-status">Connected to Ava (virtual assistant)</div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing" hidden>Ava is typing…</div>
+      <form id="composer" class="composer">
+        <input id="text" placeholder="Type your message…" autocomplete="off" maxlength="2000" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script src="customer.js"></script>
+</body>
+</html>

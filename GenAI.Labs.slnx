@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="shared/GenAI.Labs.Common/GenAI.Labs.Common.csproj" />
+  </Folder>
+  <Folder Name="/01-enterprise-rag-chatbot/">
+    <Project Path="01-enterprise-rag-chatbot/src/RagChatbot.Api/RagChatbot.Api.csproj" />
+    <Project Path="01-enterprise-rag-chatbot/tests/RagChatbot.Tests/RagChatbot.Tests.csproj" />
+  </Folder>
+  <Folder Name="/02-business-process-agent/">
+    <Project Path="02-business-process-agent/src/ProcessAgent.Api/ProcessAgent.Api.csproj" />
+    <Project Path="02-business-process-agent/src/ProcessAgent.MockErp/ProcessAgent.MockErp.csproj" />
+    <Project Path="02-business-process-agent/tests/ProcessAgent.Tests/ProcessAgent.Tests.csproj" />
+  </Folder>
+  <Folder Name="/03-ai-code-review-assistant/">
+    <Project Path="03-ai-code-review-assistant/src/CodeReview.Api/CodeReview.Api.csproj" />
+    <Project Path="03-ai-code-review-assistant/tests/CodeReview.Tests/CodeReview.Tests.csproj" />
+  </Folder>
+  <Folder Name="/04-customer-support-assistant/">
+    <Project Path="04-customer-support-assistant/src/SupportAssistant.Api/SupportAssistant.Api.csproj" />
+    <Project Path="04-customer-support-assistant/tests/SupportAssistant.Tests/SupportAssistant.Tests.csproj" />
+  </Folder>
+  <Folder Name="/05-nl2sql-analytics-assistant/">
+    <Project Path="05-nl2sql-analytics-assistant/src/Nl2Sql.Api/Nl2Sql.Api.csproj" />
+    <Project Path="05-nl2sql-analytics-assistant/tests/Nl2Sql.Tests/Nl2Sql.Tests.csproj" />
+  </Folder>
+  <Folder Name="/06-multi-agent-workflow/">
+    <Project Path="06-multi-agent-workflow/src/MultiAgent.Workflow/MultiAgent.Workflow.csproj" />
+    <Project Path="06-multi-agent-workflow/tests/MultiAgent.Tests/MultiAgent.Tests.csproj" />
+  </Folder>
+</Solution>

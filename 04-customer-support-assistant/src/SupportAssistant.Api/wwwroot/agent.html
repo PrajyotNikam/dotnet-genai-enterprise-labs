@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support agent dashboard</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="agent">
+  <header>
+    <strong>Agent dashboard</strong> · live conversations, AI analysis and suggested replies
+    <label class="agent-name">Signed in as <input id="agentName" value="Priya (Tier 2)" maxlength="200" /></label>
+  </header>
+
+  <div class="dashboard">
+    <aside>
+      <div id="stats" class="stats"></div>
+      <div class="filters">
+        <button data-filter="" class="active">All</button>
+        <button data-filter="Escalated">Escalated</button>
+        <button data-filter="Active">Bot handling</button>
+        <button data-filter="Resolved">Resolved</button>
+      </div>
+      <ul id="conversations" class="conversation-list"></ul>
+    </aside>
+
+    <section id="detail" class="detail">
+      <p class="muted empty">Select a conversation.</p>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script src="agent.js"></script>
+</body>
+</html>

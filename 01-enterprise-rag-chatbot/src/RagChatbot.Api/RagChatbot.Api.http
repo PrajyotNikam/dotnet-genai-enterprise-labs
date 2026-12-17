@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:5080
+
+### Health
+GET {{baseUrl}}/health
+
+### Upload a document (multipart)
+POST {{baseUrl}}/api/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="employee-handbook.md"
+Content-Type: text/markdown
+
+< ../../samples/employee-handbook.md
+--boundary--
+
+### List documents
+GET {{baseUrl}}/api/documents
+
+### Ask a question
+POST {{baseUrl}}/api/chat
+Content-Type: application/json
+
+{
+  "question": "How many days of paid leave do new employees get, and when can they carry it over?",
+  "history": [],
+  "documentIds": []
+}

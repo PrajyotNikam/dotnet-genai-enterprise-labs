@@ -1,0 +1,20 @@
+diff --git a/src/Billing/InvoiceService.cs b/src/Billing/InvoiceService.cs
+index 3f2a1b0..8c9d4e2 100644
+--- a/src/Billing/InvoiceService.cs
++++ b/src/Billing/InvoiceService.cs
+@@ -10,7 +10,15 @@ public class InvoiceService
+     private readonly IInvoiceRepository _repository;
+
+-    public Invoice Get(int id) => _repository.Find(id);
++    public Invoice Get(int id)
++    {
++        var invoice = _repository.FindAsync(id).Result;
++        if (invoice == null)
++        {
++            return null;
++        }
++        return invoice;
++    }
+
+     public decimal Total(Invoice invoice)
+     {

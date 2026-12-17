@@ -1,0 +1,39 @@
+<Project>
+  <!-- Central Package Management: every project references packages without a version. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="Generative AI">
+    <PackageVersion Include="Microsoft.SemanticKernel" Version="1.*" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.*-*" />
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="*" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="*-*" />
+    <PackageVersion Include="Azure.AI.OpenAI" Version="2.*" />
+    <PackageVersion Include="Azure.Search.Documents" Version="11.*" />
+    <PackageVersion Include="Azure.Identity" Version="1.*" />
+  </ItemGroup>
+
+  <ItemGroup Label="ASP.NET Core and data">
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.*" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.*" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.*" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.*" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.*" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="6.*" />
+    <PackageVersion Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup Label="Documents and code analysis">
+    <PackageVersion Include="UglyToad.PdfPig" Version="0.1.*" />
+    <PackageVersion Include="DocumentFormat.OpenXml" Version="3.*" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageVersion Include="xunit" Version="2.*" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.*" />
+  </ItemGroup>
+</Project>

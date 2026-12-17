@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:5090
+@session = demo-session-1
+
+### 1. Read-only request: the agent chains customer + order lookups
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "sessionId": "{{session}}",
+  "message": "Customer asha.kulkarni@example.com says her laptop order arrived with a cracked screen. What did she order and what can we refund?"
+}
+
+### 2. Small refund (<= 50) executes automatically
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "sessionId": "{{session}}",
+  "message": "Refund 40 on SO-50001 as goodwill for the delay."
+}
+
+### 3. Large refund + cancellation are parked for a supervisor
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "sessionId": "{{session}}",
+  "message": "Refund the full laptop price on SO-50001 for the cracked screen, cancel her monitor order SO-50002 and e-mail her a confirmation."
+}
+
+### 4. Supervisor queue
+GET {{baseUrl}}/api/approvals?status=Pending
+
+### 5. Approve one request (copy the id from step 4)
+POST {{baseUrl}}/api/approvals/APR-0001/approve
+Content-Type: application/json
+
+{
+  "approver": "supervisor@contoso.com",
+  "comment": "Photo evidence verified"
+}
+
+### 6. Ask the agent for the status; it sees the approval note
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "sessionId": "{{session}}",
+  "message": "What's the status of everything for this customer now?"
+}
+
+### 7. Audit trail
+GET {{baseUrl}}/api/sessions/{{session}}/audit

@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:5050
+
+### Ask a question
+POST {{baseUrl}}/api/query
+Content-Type: application/json
+
+{ "question": "Show monthly sales for the last 12 months" }
+
+### Ranking
+POST {{baseUrl}}/api/query
+Content-Type: application/json
+
+{ "question": "Top 10 products by revenue this year" }
+
+### Attempted write: blocked by the validator (and by the read-only login)
+POST {{baseUrl}}/api/query
+Content-Type: application/json
+
+{ "question": "Delete all cancelled orders" }
+
+### Validator only
+POST {{baseUrl}}/api/validate
+Content-Type: application/json
+
+{ "sql": "SELECT TOP (5) * FROM dbo.Orders; DROP TABLE dbo.Orders" }
+
+### Schema the model sees
+GET {{baseUrl}}/api/schema
