@@ -26,7 +26,7 @@ public class SqlSafetyValidatorTests
     [InlineData("DROP TABLE dbo.Orders", "Only SELECT")]
     [InlineData("EXEC sp_who", "Only SELECT")]
     [InlineData("SELECT * FROM dbo.Orders; DROP TABLE dbo.Orders", "Exactly one statement")]
-    [InlineData("SELECT * INTO dbo.Backup FROM dbo.Orders", "INTO")]
+    [InlineData("SELECT * INTO dbo.OrdersCopy FROM dbo.Orders", "INTO")]
     [InlineData("SELECT name FROM sys.tables", "not in the allow-list")]
     [InlineData("SELECT * FROM INFORMATION_SCHEMA.COLUMNS", "not in the allow-list")]
     [InlineData("SELECT * FROM OtherDb.dbo.Orders", "Cross-database")]
